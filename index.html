@@ -1,1013 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ranjith C — Interactive Online CV & Cover Letter</title>
-  <style>
-    :root {
-      --bg-deep: #070d19;
-      --bg-navy: #0f1b33;
-      --card-bg: rgba(15, 27, 51, 0.78);
-      --card-border: rgba(148, 163, 184, 0.18);
-      --accent-gold: #e2b857;
-      --accent-cyan: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --pill-bg: rgba(56, 189, 248, 0.12);
-      --pill-border: rgba(56, 189, 248, 0.3);
-      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
-      line-height: 1.65;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Animated Canvas Background */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    /* Ambient Glow Overlay */
-    .ambient-glow {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(226, 184, 87, 0.10), transparent 45%);
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
-    }
-
-    /* Top Control Bar & Toggle */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      background: rgba(15, 27, 51, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      padding: 0.75rem 1.25rem;
-      border-radius: 16px;
-      box-shadow: var(--shadow-lg);
-      position: sticky;
-      top: 1rem;
-      z-index: 50;
-    }
-
-    .toggle-group {
-      display: inline-flex;
-      background: rgba(7, 13, 25, 0.8);
-      padding: 0.3rem;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      position: relative;
-    }
-
-    .toggle-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 0.55rem 1.25rem;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .toggle-btn:hover {
-      color: var(--text-main);
-    }
-
-    .toggle-btn.active {
-      background: linear-gradient(135deg, #1e3a8a, #0284c7);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
-    }
-
-    .action-btns {
-      display: flex;
-      gap: 0.65rem;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      color: var(--text-soft);
-      padding: 0.5rem 1rem;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-      background: rgba(226, 184, 87, 0.08);
-    }
-
-    /* Main Glass Card */
-    .main-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      animation: fadeSlideUp 0.5s ease-out;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Header Banner */
-    .hero-header {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(23, 37, 84, 0.9) 60%, rgba(12, 74, 110, 0.85) 100%);
-      padding: 2.75rem 2.5rem;
-      border-bottom: 1px solid rgba(226, 184, 87, 0.25);
-      position: relative;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-gold);
-      background: rgba(226, 184, 87, 0.12);
-      border: 1px solid rgba(226, 184, 87, 0.35);
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-      font-weight: 700;
-    }
-
-    .hero-header h1 {
-      font-size: 2.4rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-      margin-bottom: 0.35rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      letter-spacing: 0.04em;
-      margin-bottom: 1.25rem;
-    }
-
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 1.75rem;
-      font-size: 0.92rem;
-      color: var(--text-soft);
-    }
-
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .contact-item a {
-      color: var(--text-soft);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .contact-item a:hover {
-      color: var(--accent-gold);
-    }
-
-    /* Key Highlights Bar */
-    .metrics-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      padding: 1.25rem 2.5rem;
-      background: rgba(7, 13, 25, 0.45);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .metric-box {
-      text-align: center;
-      padding: 0.5rem;
-    }
-
-    .metric-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      display: block;
-    }
-
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* View Panels */
-    .view-panel {
-      padding: 2.5rem;
-      display: none;
-      animation: fadePanel 0.35s ease;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
-
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Section Styling */
-    .cv-section {
-      margin-bottom: 2.4rem;
-    }
-
-    .cv-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      border-left: 4px solid var(--accent-cyan);
-      padding-left: 0.85rem;
-      margin-bottom: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .summary-text {
-      color: var(--text-soft);
-      font-size: 0.98rem;
-      background: rgba(255, 255, 255, 0.025);
-      padding: 1.2rem 1.4rem;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    /* Competency Pills */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .skill-pill {
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      color: #e0f2fe;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .skill-pill:hover {
-      transform: translateY(-2px);
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    /* Experience Timeline */
-    .exp-item {
-      position: relative;
-      padding-left: 1.5rem;
-      border-left: 2px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 2rem;
-    }
-
-    .exp-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .exp-item::before {
-      content: '';
-      position: absolute;
-      left: -7px;
-      top: 6px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent-gold);
-      box-shadow: 0 0 10px rgba(226, 184, 87, 0.7);
-    }
-
-    .exp-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .exp-role {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .exp-date {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .exp-org {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-      margin-bottom: 0.75rem;
-    }
-
-    .exp-list {
-      list-style: none;
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .exp-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      font-size: 0.93rem;
-      color: var(--text-soft);
-    }
-
-    .exp-list li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent-cyan);
-      font-weight: bold;
-    }
-
-    /* Two-Column Grid for Bottom Sections */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .info-card {
-      background: rgba(7, 13, 25, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      border-radius: 14px;
-      padding: 1.25rem 1.4rem;
-    }
-
-    .info-list {
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      font-size: 0.91rem;
-      color: var(--text-soft);
-    }
-
-    .info-list li strong {
-      color: #ffffff;
-    }
-
-    /* Cover Letter Styling */
-    .cover-letter-box {
-      max-width: 780px;
-      margin: 0 auto;
-      background: rgba(7, 13, 25, 0.5);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 16px;
-      padding: 2.5rem;
-    }
-
-    .cl-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .cl-subject {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-bottom: 1.25rem;
-    }
-
-    .cl-body p {
-      margin-bottom: 1.1rem;
-      color: var(--text-soft);
-      font-size: 0.97rem;
-    }
-
-    .cl-highlights {
-      margin: 1.25rem 0;
-      padding: 1.1rem 1.4rem;
-      background: rgba(56, 189, 248, 0.07);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 0 10px 10px 0;
-    }
-
-    .cl-highlights ul {
-      list-style: none;
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .cl-highlights li {
-      padding-left: 1.2rem;
-      position: relative;
-      font-size: 0.93rem;
-      color: #e2e8f0;
-    }
-
-    .cl-highlights li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--accent-gold);
-      font-weight: bold;
-    }
-
-    .cl-signoff {
-      margin-top: 1.75rem;
-    }
-
-    .cl-signature {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-top: 0.4rem;
-    }
-
-    /* Customizer Input inside Cover Letter */
-    .cl-customizer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      padding: 0.85rem 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
-      border: 1px dashed rgba(226, 184, 87, 0.35);
-      align-items: center;
-    }
-
-    .cl-customizer label {
-      font-size: 0.82rem;
-      color: var(--accent-gold);
-      font-weight: 600;
-    }
-
-    .cl-customizer input {
-      background: rgba(7, 13, 25, 0.8);
-      border: 1px solid var(--card-border);
-      color: #ffffff;
-      padding: 0.4rem 0.75rem;
-      border-radius: 7px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .cl-customizer input:focus {
-      border-color: var(--accent-cyan);
-    }
-
-    /* Print Styles */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-      }
-      #bg-canvas, .ambient-glow, .top-bar, .cl-customizer {
-        display: none !important;
-      }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-      .main-card {
-        background: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      .hero-header {
-        background: #0f172a !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .view-panel {
-        padding: 1.5rem 0;
-      }
-      .summary-text, .info-card, .cover-letter-box {
-        background: #f8fafc !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #1e293b !important;
-      }
-      .exp-role, .info-list li strong, .cl-signature {
-        color: #0f172a !important;
-      }
-      .exp-list li, .info-list li, .cl-body p, .cl-highlights li {
-        color: #334155 !important;
-      }
-      .section-title, .exp-org, .cl-subject {
-        color: #1e3a8a !important;
-      }
-      .skill-pill {
-        background: #e2e8f0 !important;
-        color: #0f172a !important;
-        border: 1px solid #94a3b8 !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero-header {
-        padding: 2rem 1.5rem;
-      }
-      .hero-header h1 {
-        font-size: 1.85rem;
-      }
-      .view-panel {
-        padding: 1.5rem;
-      }
-      .cover-letter-box {
-        padding: 1.5rem;
-      }
-      .top-bar {
-        justify-content: center;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranjith C – Administrative Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ed;--panel:rgba(255,255,255,.8);--ink:#14202e;--mute:#566474;--line:rgba(20,32,46,.14);--acc:#b4152b;--acc-ink:#fff;--dot:20,32,46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0c1520;--panel:rgba(18,30,44,.82);--ink:#eaf0f5;--mute:#9db0c0;--line:rgba(234,240,245,.16);--acc:#ff6b7d;--acc-ink:#1a0a0d;--dot:234,240,245;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1520;--panel:rgba(18,30,44,.82);--ink:#eaf0f5;--mute:#9db0c0;--line:rgba(234,240,245,.16);--acc:#ff6b7d;--acc-ink:#1a0a0d;--dot:234,240,245;color-scheme:dark}}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.6;transition:background .3s}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body>*:not(#bg){position:relative;z-index:1}
+button,a{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;gap:6px;padding:10px 20px;background:var(--panel);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav b{margin-right:auto;font-weight:800;font-size:1.15rem}
+nav a{text-decoration:none;padding:6px 12px;border-radius:8px;color:var(--mute)}
+nav a:hover,nav a[aria-current=page]{color:var(--ink);background:var(--line)}
+.tg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px 4px 5px;font-size:.85rem}
+.tg i{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:.2s}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:.2s}
+.tg[aria-pressed=true] i{background:var(--acc)}
+.tg[aria-pressed=true] i::after{left:17px;background:var(--acc-ink)}
+.page{display:none}.page.on{display:block}
+section{max-width:1000px;margin:0 auto;padding:60px 20px 6px}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
+.hero{padding-top:90px}
+.hero h1{font-size:clamp(3rem,11vw,7rem);line-height:.92;letter-spacing:-.05em;margin:0 0 18px;font-weight:800}
+.hero .role{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--mute);max-width:38ch;margin:0 0 26px}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:12px;padding:10px 18px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.card{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:18px}
+a.card{display:block;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stats b{display:block;font-size:2.2rem;line-height:1.1;letter-spacing:-.03em;color:var(--acc)}
+.stats span{color:var(--mute);font-size:.92rem}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl{display:grid;gap:14px}
+.job{border-left:3px solid var(--acc)}.job h3{margin:0}.job .m{color:var(--mute);font-size:.92rem;margin-bottom:8px}
+.job ul{margin:0;padding-left:20px}.job li{margin:3px 0}.job[hidden]{display:none}
+.sk{display:flex;flex-wrap:wrap;gap:8px}.sk span{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 11px;font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.letter{max-width:70ch}.letter p{margin:0 0 14px}.letter .more{display:none}.letter.open .more{display:block}
+footer{max-width:1000px;margin:0 auto;padding:50px 20px 40px;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.page.on{animation:pg .5s cubic-bezier(.2,.8,.2,1)}@keyframes pg{from{opacity:0;transform:translateY(18px)}}}
+</style>
 </head>
 <body>
-  <!-- Animated Particle Network Canvas -->
-  <canvas id="bg-canvas"></canvas>
-  <div class="ambient-glow"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav>
+  <b>RC</b>
+  <a href="#about" data-p="about">About me</a><a href="#details" data-p="details">Details</a>
+  <button class="tg" id="tN" aria-pressed="false"><i></i>Dark mode</button>
+  <button class="tg" id="tFx" aria-pressed="true"><i></i>Background</button>
+  <button class="tg" id="tM" style="padding:6px 14px">Style: Network</button>
+  <button class="tg" id="tSnd" aria-pressed="true"><i></i>Sounds</button>
+</nav>
 
-  <div class="container">
-    <!-- Sticky Navigation & Toggle Bar -->
-    <nav class="top-bar" aria-label="Document View Controls">
-      <div class="toggle-group" role="tablist">
-        <button class="toggle-btn active" id="btn-cv" role="tab" aria-selected="true" onclick="switchView('cv')">
-          <span>📄</span> Curriculum Vitae
-        </button>
-        <button class="toggle-btn" id="btn-cl" role="tab" aria-selected="false" onclick="switchView('cl')">
-          <span>✉️</span> Cover Letter
-        </button>
-      </div>
-
-      <div class="action-btns">
-        <button class="btn-outline" onclick="window.print()" title="Print or Save as PDF">
-          <span>🖨️</span> Print / Save PDF
-        </button>
-      </div>
-    </nav>
-
-    <!-- Main Content Container -->
-    <main class="main-card">
-      <!-- Shared Profile Header -->
-      <header class="hero-header">
-        <span class="hero-badge">9+ Years U.S. Navy &amp; Operations Experience</span>
-        <h1>RANJITH C</h1>
-        <div class="hero-subtitle">ADMINISTRATIVE ASSISTANT | FINANCIAL &amp; OPERATIONS SUPPORT</div>
-        <div class="contact-strip">
-          <span class="contact-item">📍 Al Rashidhiya, Dubai</span>
-          <span class="contact-item">📞 <a href="tel:+971582450668">+971582450668</a></span>
-          <span class="contact-item">✉️ <a href="mailto:ranjithcheeroli@outlook.com">ranjithcheeroli@outlook.com</a></span>
-        </div>
-      </header>
-
-      <!-- Key Impact Metrics -->
-      <div class="metrics-bar">
-        <div class="metric-box">
-          <span class="metric-val">9+ Years</span>
-          <span class="metric-label">Admin &amp; Navy Ops</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">$10M+</span>
-          <span class="metric-label">Cash Collections Managed</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">4× 5-Star</span>
-          <span class="metric-label">CNIC Accreditations</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">2× Ney Awards</span>
-          <span class="metric-label">Capt. Edward F. Ney</span>
-        </div>
-      </div>
-
-      <!-- ==================== CV VIEW ==================== -->
-      <section id="view-cv" class="view-panel active">
-        <!-- Professional Summary -->
-        <div class="cv-section">
-          <h2 class="section-title">Professional Summary</h2>
-          <p class="summary-text">
-            Food service and administrative operations professional with 9+ years of combined experience in U.S. Navy galley operations, administrative supervision, financial administration, accounting support, and IT services. Experienced in food safety monitoring, quality assurance, inventory control, cash handling, financial documentation, staff training, and high-volume service environments. Recognized for maintaining operational standards, supporting accurate financial controls, and coordinating teams to deliver dependable service. Brings a strong blend of food service leadership, customer service, organization, and technical skills.
-          </p>
-        </div>
-
-        <!-- Core Competencies -->
-        <div class="cv-section">
-          <h2 class="section-title">Core Competencies</h2>
-          <div class="skills-grid">
-            <span class="skill-pill">Food Safety &amp; Quality Assurance</span>
-            <span class="skill-pill">Food Service Operations</span>
-            <span class="skill-pill">Inventory &amp; Menu Controls</span>
-            <span class="skill-pill">Financial Documentation &amp; Reporting</span>
-            <span class="skill-pill">Cash Handling &amp; Reconciliation</span>
-            <span class="skill-pill">Staff Supervision &amp; Training</span>
-            <span class="skill-pill">Customer Service</span>
-            <span class="skill-pill">Food &amp; Beverage Preparation</span>
-            <span class="skill-pill">POS Systems</span>
-            <span class="skill-pill">Operational Planning</span>
-            <span class="skill-pill">Records &amp; Office Administration</span>
-            <span class="skill-pill">Microsoft Office</span>
-            <span class="skill-pill">IT Support &amp; Troubleshooting</span>
-          </div>
-        </div>
-
-        <!-- Professional Experience -->
-        <div class="cv-section">
-          <h2 class="section-title">Professional Experience</h2>
-
-          <!-- Role 1 -->
-          <div class="exp-item">
-            <div class="exp-header">
-              <div class="exp-role">Administrative Assistant / U.S. Navy Food Service Management Specialist</div>
-              <span class="exp-date">Sept 2018 – Jun 2026</span>
-            </div>
-            <div class="exp-org">U.S. Navy Galley, Naval Support Activity (KBR) | Bahrain</div>
-            <ul class="exp-list">
-              <li>Managed daily front-desk and administrative office operations for a U.S. Navy facility, greeting military and civilian personnel and routing 50+ daily phone calls, official correspondence, and emails.</li>
-              <li>Scheduled and coordinated command meetings, inspections, appointments, and conference room bookings using Microsoft Outlook.</li>
-              <li>Maintained physical and digital filing systems in compliance with strict military recordkeeping, privacy, and audit standards.</li>
-              <li>Ordered and tracked administrative and operational supplies, coordinating with approved vendors to maintain inventory readiness within budget constraints.</li>
-              <li>Prepared and proofread official memos, Standard Operating Procedures (SOPs), financial/operational reports, and correspondence using Microsoft Office Suite (Word, Excel, PowerPoint).</li>
-              <li>Entered and updated 500+ personnel, inventory, and operational records in Excel and internal tracking databases with 100% accuracy.</li>
-              <li>Coordinated official travel itineraries and processed monthly expense and operational reports for 25+ team members and supervisory staff.</li>
-              <li>Assisted HR and base security with new hire onboarding by coordinating base access badges, CAC/pass clearances, workstations, and orientation materials.</li>
-              <li>Organized command briefings, staff training sessions, and official facility events, overseeing room logistics and food service coordination.</li>
-              <li>Resolved facility and office equipment issues promptly by submitting work orders and coordinating repairs with base public works, building management, and IT support.</li>
-              <li>Supported food service operations with a focus on safety, quality, operational efficiency, inventory accuracy, and financial accountability.</li>
-              <li>Implemented and monitored food safety sampling practices during production and service; checked and documented food temperatures in accordance with NAVSUP 1090 and Tri-Service Food Code guidance.</li>
-              <li>Reviewed inventory requests using NAVSUP Form 1282 and aligned food items with menu requirements, supporting inventory validity, financial controls, efficiency, and waste reduction.</li>
-              <li>Prepared and maintained financial records, including Cash Receipt Books (NAVSUP Form 470), daily Recapitulation of Meals Records (NAVSUP Form 1292), and monthly credit-card transaction recaps.</li>
-              <li>Conducted daily personnel inspections to reinforce hygiene, sanitation, and safety requirements and promote accountability among food service staff.</li>
-              <li>Contributed to recognition for service excellence, including four Five-Star Accreditations from CNIC and two Captain Edward F. Ney Awards.</li>
-              <li>Analyzed financial performance, including income-statement variances; prepared budgets and monthly/quarterly accounting activities and reviewed financial reports.</li>
-              <li>Managed cash collections totaling more than $10 million; trained and mentored four administrative assistants and maintained compliance with policies and accuracy standards.</li>
-              <li>Oversaw office equipment maintenance and reception support; improved filing and organizational practices, generating $3,000 in annual labor cost savings.</li>
-              <li>Greeted and served customers in a high-volume environment, supporting a welcoming dining experience and customer satisfaction.</li>
-              <li>Prepared and served food and beverages in accordance with service and quality standards.</li>
-              <li>Handled cash transactions and operated POS systems accurately to process sales and help minimize customer wait times.</li>
-              <li>Worked collaboratively with team members to maintain clean, organized work areas and efficient service.</li>
-            </ul>
-          </div>
-
-          <!-- Role 2 -->
-          <div class="exp-item">
-            <div class="exp-header">
-              <div class="exp-role">Administrative Assistant</div>
-              <span class="exp-date">Feb 2016 – Aug 2018</span>
-            </div>
-            <div class="exp-org">U.S. Navy Galley, Isa Air Base, Al Durat | Bahrain</div>
-            <ul class="exp-list">
-              <li>Prepared correspondence, memoranda, weekly reports, and management documents.</li>
-              <li>Managed incoming messages and correspondence and distributed information accurately to relevant personnel.</li>
-              <li>Maintained office supply inventories and followed budgeting practices; received visitors and scheduled appointments.</li>
-              <li>Transcribed and distributed meeting minutes.</li>
-            </ul>
-          </div>
-
-          <!-- Role 3 -->
-          <div class="exp-item">
-            <div class="exp-header">
-              <div class="exp-role">Assistant Accountant &amp; Tax Consultant Assistant – Part-Time</div>
-              <span class="exp-date">Apr 2012 – Feb 2015</span>
-            </div>
-            <div class="exp-org">Reshma Associates Tax Consulting | Tirur</div>
-            <ul class="exp-list">
-              <li>Managed accounting transactions, prepared budget forecasts, and supported financial statement preparation.</li>
-              <li>Reconciled accounts, maintained supporting documentation, and helped ensure timely payments.</li>
-              <li>Calculated taxes, prepared tax returns, and reported on financial health and liquidity.</li>
-            </ul>
-          </div>
-
-          <!-- Role 4 -->
-          <div class="exp-item">
-            <div class="exp-header">
-              <div class="exp-role">Desktop Support Engineer</div>
-              <span class="exp-date">2010 – 2011</span>
-            </div>
-            <div class="exp-org">Associated Computers | Tirur, Kerala, India</div>
-            <ul class="exp-list">
-              <li>Configured and maintained computer systems and networks in Windows, Linux, and Ubuntu environments.</li>
-              <li>Diagnosed technical issues and assisted office users; installed hardware, peripherals, operating systems, and application software.</li>
-              <li>Managed antivirus software and network printer installations.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Certifications & Computer Skills -->
-        <div class="cv-section two-col">
-          <div class="info-card">
-            <h2 class="section-title">Certifications &amp; Qualifications</h2>
-            <ul class="info-list">
-              <li><strong>Food Handler’s Certification</strong> – Issued by KBR.</li>
-              <li><strong>Food Safety Certification Course</strong> – Completed.</li>
-              <li><strong>Collections Information Repository (CIR)</strong> – Completed; U.S. Treasury Point-of-Sale (POS) reporting tool.</li>
-              <li><strong>Typing Speed:</strong> 70 WPM with high accuracy; proficient in touch typing and data entry.</li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <h2 class="section-title">Computer &amp; Technical Skills</h2>
-            <ul class="info-list">
-              <li><strong>POS Systems:</strong> Experienced in POS operation, sales processing, and cash register transactions.</li>
-              <li><strong>Microsoft Office:</strong> Word, Excel, and PowerPoint for documentation, reports, and presentations.</li>
-              <li><strong>Operating Systems:</strong> Windows 2000 Server, Server 2003, XP, Vista, Windows 7/8/10, Linux, and Ubuntu.</li>
-              <li><strong>IT &amp; Networking:</strong> LAN configuration, hardware/software installation, printer setup, antivirus management, and troubleshooting.</li>
-              <li><strong>Strengths:</strong> Communication, organization, attention to detail, teamwork, and independent execution.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Education, Languages, Personal & Reference -->
-        <div class="cv-section two-col">
-          <div class="info-card">
-            <h2 class="section-title">Education &amp; Languages</h2>
-            <ul class="info-list">
-              <li><strong>Bachelor of Computer Applications (BCA)</strong> – Calicut University, Kerala, India</li>
-              <li><strong>Higher Secondary Examination (Plus-Two)</strong> – Kerala, India</li>
-              <li><strong>Secondary School Leaving Certificate (SSLC)</strong> – Board of Public Examination, Kerala, India</li>
-              <li style="margin-top: 0.4rem;"><strong>Languages:</strong> English (Fluent) | Hindi (Fluent) | Tamil (Conversational)</li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <h2 class="section-title">Additional Info &amp; Reference</h2>
-            <ul class="info-list">
-              <li><strong>Location:</strong> Al Rashidiya, Dubai | <strong>Nationality:</strong> Indian</li>
-              <li><strong>Permanent Address:</strong> Malappuram District, Kerala, India</li>
-              <li><strong>Driving License:</strong> 940223392</li>
-              <li style="margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px solid rgba(148,163,184,0.15);">
-                <strong>Professional Reference:</strong><br />
-                K. Vijay “Ponch” Singh, CWO4, SC, USN<br />
-                Director, Navy Food Management Team (NFMT) / Fleet Assist Team (FAT) – NAVSUP FLC Pearl Harbor, Hawaii<br />
-                NIPR: <a href="mailto:keerat.v.singh.mil@us.navy.mil" style="color: var(--accent-cyan);">keerat.v.singh.mil@us.navy.mil</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== COVER LETTER VIEW ==================== -->
-      <section id="view-cl" class="view-panel">
-        <div class="cover-letter-box">
-          <!-- Interactive Quick-Tailor Bar -->
-          <div class="cl-customizer">
-            <label for="target-company">Customize Recipient:</label>
-            <input type="text" id="target-company" placeholder="Company / Organization Name" oninput="updateCoverLetter()" />
-            <input type="text" id="target-role" placeholder="Target Job Title (e.g. Senior Admin)" oninput="updateCoverLetter()" />
-          </div>
-
-          <div class="cl-meta">
-            <div>
-              <strong style="color: #fff;">To: Hiring Manager</strong><br />
-              <span id="cl-company-display">Human Resources Department</span>
-            </div>
-            <div style="text-align: right;">
-              <strong style="color: #fff;">Al Rashidhiya, Dubai</strong><br />
-              <span>+971582450668 | ranjithcheeroli@outlook.com</span>
-            </div>
-          </div>
-
-          <div class="cl-subject">
-            Application for <span id="cl-role-display">Administrative &amp; Operations Support</span> Position
-          </div>
-
-          <div class="cl-body">
-            <p>Dear Hiring Manager,</p>
-
-            <p>
-              I am writing to express my strong interest in the <strong id="cl-role-inline" style="color: #fff;">Administrative &amp; Operations Support</strong> role at <strong id="cl-company-inline" style="color: #fff;">your organization</strong>. With over nine years of dedicated experience supporting U.S. Navy galley and base operations in Bahrain—combined with hands-on expertise in financial administration, accounting support, inventory control, and IT troubleshooting—I bring a disciplined, detail-oriented approach to keeping fast-paced offices and operational teams running at peak efficiency.
-            </p>
-
-            <p>
-              During my tenure with KBR at Naval Support Activity Bahrain and Isa Air Base, I served as a vital administrative and operational link between military command personnel, civilian staff, and external vendors. My background combines daily front-office administration with high-accountability financial and regulatory compliance:
-            </p>
-
-            <div class="cl-highlights">
-              <ul>
-                <li><strong>Financial &amp; Audit Accountability:</strong> Managed over $10 million in cash collections, reconciled daily meal and credit card records (NAVSUP Forms 470, 1282, and 1292), and performed monthly/quarterly variance reporting with 100% audit accuracy.</li>
-                <li><strong>Administrative Efficiency &amp; Cost Savings:</strong> Streamlined physical and digital recordkeeping systems, resulting in $3,000 in annual labor cost savings while training and mentoring four administrative assistants.</li>
-                <li><strong>Award-Winning Operational Standards:</strong> Played a key administrative and quality-assurance support role in earning four CNIC Five-Star Accreditations and two prestigious Captain Edward F. Ney Awards.</li>
-                <li><strong>Technical &amp; Organizational Versatility:</strong> Proficient in Microsoft Office Suite, POS reporting systems (U.S. Treasury CIR), 70 WPM typing, and hands-on IT/network troubleshooting across Windows and Linux environments.</li>
-              </ul>
-            </div>
-
-            <p>
-              Whether coordinating command briefings, managing vendor procurement within strict budgets, onboarding personnel with security clearances, or resolving facility and IT issues promptly, I take pride in reliability, discretion, and proactive problem-solving.
-            </p>
-
-            <p>
-              I would welcome the opportunity to discuss how my administrative, financial, and operational background can contribute to the continued success of <span id="cl-company-closing">your team</span>. Thank you for your time and consideration.
-            </p>
-
-            <div class="cl-signoff">
-              <p style="margin-bottom: 0.2rem;">Sincerely,</p>
-              <div class="cl-signature">Ranjith C</div>
-              <div style="font-size: 0.88rem; color: var(--text-muted);">Al Rashidhiya, Dubai • +971 582450668 • ranjithcheeroli@outlook.com</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+<main class="page on" id="p-about">
+<section class="hero">
+  <h1>Ranjith C</h1>
+  <p class="role">Administrative assistant with 9+ years in office administration, scheduling, records, reporting and financial support. Based in Dubai.</p>
+  <div class="row"><button class="btn pri" data-go="details">See experience and cover letter</button><a class="btn" href="mailto:ranjithcheeroli@outlook.com">Email me</a></div>
+</section>
+<section>
+  <div class="stats">
+    <div class="card"><b>9+</b><span>years of combined experience</span></div>
+    <div class="card"><b>$10M+</b><span>cash collections managed</span></div>
+    <div class="card"><b>500+</b><span>records kept at 100% accuracy</span></div>
+    <div class="card"><b>50+</b><span>calls routed every day</span></div>
+    <div class="card"><b>25+</b><span>team members supported with travel and expense reports</span></div>
+    <div class="card"><b>$3,000</b><span>saved yearly through better filing</span></div>
   </div>
+</section>
+<section>
+  <h2>About me</h2>
+  <div class="card letter">
+    <p>I’m an administrative assistant with 9+ years of experience running front-desk and office operations, coordinating schedules and travel, maintaining records, and preparing reports for a U.S. Navy facility in Bahrain.</p>
+    <p>I’m known for accurate records, organized filing systems, clear documents and dependable follow-through. I also bring financial administration, accounting and tax support, and desktop IT support experience from earlier roles.</p>
+    <p>I type 70 WPM, speak English and Hindi fluently, and hold a Bachelor of Computer Applications.</p>
+    <div class="row"><span class="tg" style="padding:6px 14px">Al Rashidhiya, Dubai</span><span class="tg" style="padding:6px 14px">+971582450668</span><span class="tg" style="padding:6px 14px">ranjithcheeroli@outlook.com</span></div>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn pri" data-go="details">Next page: details</button></div>
+</section>
+</main>
 
-  <script>
-    // Toggle between CV and Cover Letter
-    function switchView(view) {
-      const cvPanel = document.getElementById('view-cv');
-      const clPanel = document.getElementById('view-cl');
-      const btnCv = document.getElementById('btn-cv');
-      const btnCl = document.getElementById('btn-cl');
+<main class="page" id="p-details">
+<section>
+  <h2>Experience</h2>
+  <div class="seg" role="group" aria-label="Filter experience"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="admin">Administration</button><button aria-pressed="false" data-f="fin">Finance</button><button aria-pressed="false" data-f="it">IT</button></div>
+  <div class="tl">
+    <article class="card job" data-t="admin fin"><h3>Administrative Assistant</h3><div class="m">Sept 2018 – Jun 2026 · U.S. Navy Galley, Naval Support Activity (KBR), Bahrain</div><ul>
+      <li>Managed daily front-desk and administrative office operations, greeting military and civilian personnel and routing 50+ daily calls, emails and official correspondence.</li>
+      <li>Scheduled and coordinated command meetings, inspections, appointments and conference room bookings in Microsoft Outlook.</li>
+      <li>Maintained physical and digital filing systems that meet strict recordkeeping, privacy and audit standards.</li>
+      <li>Ordered and tracked supplies, working with approved vendors to keep inventory ready within budget.</li>
+      <li>Prepared and proofread official memos, SOPs, reports and correspondence in Word, Excel and PowerPoint.</li>
+      <li>Entered and updated 500+ personnel, inventory and operational records in Excel and internal databases with 100% accuracy.</li>
+      <li>Coordinated official travel itineraries and processed monthly expense and operational reports for 25+ team members and supervisors.</li>
+      <li>Supported HR and base security with new-hire onboarding: access badges, CAC/pass clearances, workstations and orientation materials.</li>
+      <li>Organized command briefings, staff training sessions and official events, overseeing room logistics.</li>
+      <li>Resolved office equipment and facility issues by submitting work orders and coordinating repairs with public works, building management and IT support.</li>
+      <li>Analyzed financial performance, including income-statement variances; prepared budgets and monthly and quarterly accounting activities; reviewed financial reports.</li>
+      <li>Kept financial records, including cash receipt books and monthly credit-card transaction recaps.</li>
+      <li>Managed $10M+ in cash collections, trained and mentored four administrative assistants, and improved filing practices to save $3,000 a year in labor costs.</li></ul></article>
+    <article class="card job" data-t="admin"><h3>Administrative Assistant</h3><div class="m">Feb 2016 – Aug 2018 · U.S. Navy Galley, Isa Air Base, Al Durat, Bahrain</div><ul>
+      <li>Prepared correspondence, memoranda, weekly reports and management documents.</li>
+      <li>Managed incoming messages and correspondence and distributed information accurately to the right people.</li>
+      <li>Maintained office supply inventories within budget practices.</li>
+      <li>Received visitors, scheduled appointments, and transcribed and distributed meeting minutes.</li></ul></article>
+    <article class="card job" data-t="fin"><h3>Assistant Accountant &amp; Tax Consultant Assistant (part-time)</h3><div class="m">Apr 2012 – Feb 2015 · Reshma Associates Tax Consulting, Tirur</div><ul>
+      <li>Managed transactions, budget forecasts and financial statements; reconciled accounts.</li>
+      <li>Calculated taxes and prepared tax returns.</li></ul></article>
+    <article class="card job" data-t="it"><h3>Desktop Support Engineer</h3><div class="m">2010 – 2011 · Associated Computers, Tirur, Kerala, India</div><ul>
+      <li>Maintained computers and networks on Windows, Linux and Ubuntu.</li>
+      <li>Installed hardware and software, set up network printers and antivirus, and helped office users.</li></ul></article>
+  </div>
+</section>
+<section>
+  <h2>Skills</h2>
+  <div class="seg" role="group" aria-label="Skill group"><button aria-pressed="true" data-s="s1">Office</button><button aria-pressed="false" data-s="s2">Documents</button><button aria-pressed="false" data-s="s3">Cash &amp; finance</button><button aria-pressed="false" data-s="s4">IT</button></div>
+  <div class="sk" id="sk"></div>
+</section>
+<section>
+  <h2>Certifications &amp; education</h2>
+  <div class="two">
+    <div class="card"><b>Certifications</b><br><span style="color:var(--mute)">Collections Information Repository (U.S. Treasury POS reporting tool) · Typing 70 WPM with high accuracy · Touch typing and data entry · Microsoft Office (Word, Excel, PowerPoint)</span></div>
+    <div class="card"><b>Education</b><br><span style="color:var(--mute)">Bachelor of Computer Applications, Calicut University, Kerala · Plus-Two and SSLC, Kerala</span></div>
+    <div class="card"><b>Languages</b><br><span style="color:var(--mute)">English (fluent) · Hindi (fluent) · Tamil (conversational)</span></div>
+  </div>
+</section>
+<section>
+  <h2>Cover letter</h2>
+  <div class="card letter" id="cl">
+    <p>Dear Hiring Manager,</p>
+    <p>I’m applying for an administrative assistant role. I bring 9+ years of experience in front-desk operations, scheduling, records management, reporting and financial administration.</p>
+    <p>At Naval Support Activity Bahrain (KBR), I ran the front desk, routed 50+ calls a day, scheduled command meetings and inspections in Outlook, and kept 500+ records at 100% accuracy in Excel and internal databases.</p>
+    <div class="more">
+      <p>I maintained filing systems that meet strict privacy and audit standards, ordered supplies within budget, prepared memos and SOPs, coordinated travel and expense reports for 25+ team members, and supported new-hire onboarding with HR and base security.</p>
+      <p>I also managed $10M+ in cash collections, trained four administrative assistants, and improved our filing practices to save $3,000 a year. I type 70 WPM, work confidently in Microsoft Office and Outlook, and speak English and Hindi fluently.</p>
+      <p>I’d welcome the chance to discuss how I can support your team. Thank you for your time and consideration.</p>
+      <p>Sincerely,<br><b>Ranjith C</b><br>Al Rashidhiya, Dubai · +971582450668 · ranjithcheeroli@outlook.com</p>
+    </div>
+    <div class="row"><button class="btn pri" id="tMore" aria-expanded="false">Show full letter</button><button class="btn" id="copy">Copy letter</button></div>
+  </div>
+</section>
+<section>
+  <h2>Contact</h2>
+  <div class="two">
+    <a class="card" href="mailto:ranjithcheeroli@outlook.com"><b>Email</b><br>ranjithcheeroli@outlook.com</a>
+    <a class="card" href="tel:+971582450668"><b>Phone</b><br>+971582450668</a>
+    <div class="card"><b>Location</b><br>Al Rashidhiya, Dubai · Nationality: Indian</div>
+  </div>
+  <div class="row" style="margin-top:22px"><button class="btn" data-go="about">Back to about me</button></div>
+</section>
+</main>
+<footer>References available upon request. © Ranjith C</footer>
 
-      if (view === 'cv') {
-        cvPanel.classList.add('active');
-        clPanel.classList.remove('active');
-        btnCv.classList.add('active');
-        btnCl.classList.remove('active');
-        btnCv.setAttribute('aria-selected', 'true');
-        btnCl.setAttribute('aria-selected', 'false');
-      } else {
-        clPanel.classList.add('active');
-        cvPanel.classList.remove('active');
-        btnCl.classList.add('active');
-        btnCv.classList.remove('active');
-        btnCl.setAttribute('aria-selected', 'true');
-        btnCv.setAttribute('aria-selected', 'false');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Dynamic Cover Letter Customizer
-    function updateCoverLetter() {
-      const companyVal = document.getElementById('target-company').value.trim();
-      const roleVal = document.getElementById('target-role').value.trim();
-
-      document.getElementById('cl-company-display').textContent = companyVal || 'Human Resources Department';
-      document.getElementById('cl-company-inline').textContent = companyVal || 'your organization';
-      document.getElementById('cl-company-closing').textContent = companyVal || 'your team';
-
-      const roleText = roleVal || 'Administrative & Operations Support';
-      document.getElementById('cl-role-display').textContent = roleText;
-      document.getElementById('cl-role-inline').textContent = roleText;
-    }
-
-    // Interactive Navy Constellation / Particle Network Background
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let width, height;
-
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.45;
-        this.vy = (Math.random() - 0.5) * 0.45;
-        this.radius = Math.random() * 2 + 1;
-        this.isGold = Math.random() > 0.78;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.isGold ? 'rgba(226, 184, 87, 0.55)' : 'rgba(56, 189, 248, 0.45)';
-        ctx.fill();
-      }
-    }
-
-    function initParticles() {
-      particles = [];
-      const count = Math.min(Math.floor((width * height) / 16000), 85);
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle());
-      }
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 135) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.14 * (1 - dist / 135)})`;
-            ctx.lineWidth = 0.8;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animate);
-    }
-
-    initParticles();
-    animate();
-  </script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setTheme(t){root.dataset.theme=t;$('#tN').setAttribute('aria-pressed',t==='dark');st.set('rc3_t',t)}
+setTheme(st.get('rc3_t')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#tN').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.job').forEach(j=>j.hidden=!(b.dataset.f==='all'||j.dataset.t.split(' ').includes(b.dataset.f)))});
+const S={s1:['Front desk &amp; reception','Call &amp; visitor handling','Outlook scheduling','Meeting &amp; room coordination','Travel coordination','New-hire onboarding','Work orders &amp; repairs','Event logistics','Supply ordering &amp; vendors'],
+s2:['Memos &amp; SOPs','Correspondence','Reports','Records &amp; filing','Data entry','Meeting minutes','Word','Excel','PowerPoint','Outlook','70 WPM typing'],
+s3:['Cash handling','Reconciliation','Budgets','Variance analysis','Financial reports','Expense reports','Tax returns'],
+s4:['Windows','Linux','Ubuntu','LAN setup','Printers','Antivirus','Email setup','Troubleshooting']};
+function skills(k){$('#sk').innerHTML=S[k].map(x=>'<span>'+x+'</span>').join('')}
+$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));skills(b.dataset.s)});skills('s1');
+$('#tMore').onclick=e=>{const o=$('#cl').classList.toggle('open');e.target.textContent=o?'Show short version':'Show full letter';e.target.setAttribute('aria-expanded',o)};
+$('#copy').onclick=async e=>{const t=$('#cl').innerText.split('\n').filter(x=>!/^(Show|Copy)/.test(x)).join('\n');
+  try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(x){e.target.textContent='Select text to copy'}setTimeout(()=>e.target.textContent='Copy letter',1600)};
+/* sounds */
+let ac,snd=st.get('rc3_snd')!=='0';$('#tSnd').setAttribute('aria-pressed',snd);
+function A(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,t0,d,type,g){const c=A();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.1,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function pageSound(up){if(snd)(up?[523,659,784]:[784,659,523]).forEach((f,i)=>tone(f,i*.09,.35,'triangle',.08))}
+$('#tSnd').onclick=()=>{snd=!snd;st.set('rc3_snd',snd?'1':'0');$('#tSnd').setAttribute('aria-pressed',snd);if(snd)tone(660,0,.2,'triangle',.08)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(snd&&b&&b.id!=='tSnd')tone(880,0,.06,'sine',.03)});
+/* background */
+const cv=$('#bg'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,on=st.get('rc3_fx')!=='0',raf,mx=-999,my=-999,pts=[],orbs=[],rip=[],DOT='20,32,46',ACC='#b4152b',mode=st.get('rc3_m')||'net';
+const MODES={net:'Network',aurora:'Aurora',orbs:'Orbs'};if(!MODES[mode])mode='net';
+const col=a=>'rgba('+DOT+','+a+')';
+function sync(){const s=getComputedStyle(root);DOT=s.getPropertyValue('--dot').trim();ACC=s.getPropertyValue('--acc').trim()}
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function setup(){pts=Array.from({length:Math.min(110,Math.floor(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+  orbs=Array.from({length:Math.min(34,Math.floor(W/30))},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*24,vy:.2+Math.random()*.5,ph:Math.random()*6,k:i%2}))}
+function net(){
+  pts.forEach(p=>{if(!still){p.x+=p.vx;p.y+=p.vy}const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130&&d>0){p.x+=dx/d*2.2;p.y+=dy/d*2.2}
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.fillStyle=col(.5);cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=col(.18*(1-d/120));cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  pts.forEach(p=>{const d=Math.hypot(p.x-mx,p.y-my);if(d<170){cx.globalAlpha=.6*(1-d/170);cx.strokeStyle=ACC;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke();cx.globalAlpha=1}})}
+function aurora(t){const dark=root.dataset.theme==='dark',hues=[350,200,170,45];
+  for(let k=0;k<4;k++){const p=new Path2D();
+    for(let x=0;x<=W;x+=14){const y=H*(.28+k*.14)+Math.sin(x*.004+t*.0004*(k+1)+k)*60+Math.sin(x*.011-t*.0006)*26+(my>0?(my-H/2)*.07:0)-Math.exp(-((x-mx)**2)/40000)*55;if(x)p.lineTo(x,y);else p.moveTo(x,y)}
+    [[44,.07],[22,.12],[7,.35]].forEach(([w,a])=>{cx.lineWidth=w;cx.lineCap='round';cx.strokeStyle='hsla('+hues[k]+',80%,'+(dark?66:46)+'%,'+a+')';cx.stroke(p)})}}
+function orb(t){orbs.forEach(o=>{if(!still){o.y-=o.vy;o.x+=Math.sin(t*.001+o.ph)*.4}
+  const dx=o.x-mx,dy=o.y-my,d=Math.hypot(dx,dy);if(d<140&&d>0){o.x+=dx/d*2.5;o.y+=dy/d*2.5}
+  if(o.y<-o.r*2){o.y=H+o.r*2;o.x=Math.random()*W}
+  cx.fillStyle=o.k?ACC:col(1);for(let j=4;j>=1;j--){cx.globalAlpha=.05;cx.beginPath();cx.arc(o.x,o.y,o.r*j/2.2,0,7);cx.fill()}
+  cx.globalAlpha=.35;cx.lineWidth=1.5;cx.strokeStyle=o.k?ACC:col(1);cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.stroke();cx.globalAlpha=1})}
+const DRAW={net,aurora,orbs};
+function frame(t){sync();cx.clearRect(0,0,W,H);cx.globalAlpha=1;DRAW[mode](t||0);
+  rip=rip.filter(r=>r.a>0);rip.forEach(r=>{r.r+=5;r.a-=.02;cx.globalAlpha=Math.max(r.a,0);cx.strokeStyle=ACC;cx.lineWidth=2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,7);cx.stroke()});cx.globalAlpha=1;
+  if(on&&!still)raf=requestAnimationFrame(frame)}
+function run(){cancelAnimationFrame(raf);setup();if(on)frame(0);else cx.clearRect(0,0,W,H)}
+$('#tFx').onclick=e=>{on=!on;e.currentTarget.setAttribute('aria-pressed',on);st.set('rc3_fx',on?'1':'0');run()};
+$('#tFx').setAttribute('aria-pressed',on);
+$('#tM').textContent='Style: '+MODES[mode];
+$('#tM').onclick=()=>{const k=Object.keys(MODES);mode=k[(k.indexOf(mode)+1)%k.length];st.set('rc3_m',mode);on=true;$('#tFx').setAttribute('aria-pressed',true);$('#tM').textContent='Style: '+MODES[mode];run()};
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+document.addEventListener('pointerleave',()=>{mx=my=-999});
+addEventListener('pointerdown',e=>rip.push({x:e.clientX,y:e.clientY,r:4,a:.8}));
+addEventListener('resize',()=>{size();run()});
+/* pages */
+function route(){const pg=location.hash==='#details'?'details':'about';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+pg));
+  $$('nav [data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===pg?'page':'false'));scrollTo(0,0)}
+$$('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+addEventListener('hashchange',()=>{route();pageSound(location.hash==='#details');rip.push({x:W/2,y:H/3,r:4,a:.8})});
+route();size();run();
+</script>
 </body>
 </html>
