@@ -4,231 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranjith C – Administrative Supervisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f1ed;--panel:rgba(255,255,255,.8);--ink:#14202e;--mute:#566474;--line:rgba(20,32,46,.14);--acc:#b4152b;--acc-ink:#fff;--dot:20,32,46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0c1520;--panel:rgba(18,30,44,.82);--ink:#eaf0f5;--mute:#9db0c0;--line:rgba(234,240,245,.16);--acc:#ff6b7d;--acc-ink:#1a0a0d;--dot:234,240,245;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1520;--panel:rgba(18,30,44,.82);--ink:#eaf0f5;--mute:#9db0c0;--line:rgba(234,240,245,.16);--acc:#ff6b7d;--acc-ink:#1a0a0d;--dot:234,240,245;color-scheme:dark}}
-html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.6;transition:background .3s}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-body>*:not(#bg){position:relative;z-index:1}
-button,a{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;gap:6px;padding:10px 20px;background:var(--panel);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-nav b{margin-right:auto;font-weight:800;font-size:1.15rem}
-nav a{text-decoration:none;padding:6px 12px;border-radius:8px;color:var(--mute)}
-nav a:hover,nav a[aria-current=page]{color:var(--ink);background:var(--line)}
-.tg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px 4px 5px;font-size:.85rem}
-.tg i{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:.2s}
-.tg i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:.2s}
-.tg[aria-pressed=true] i{background:var(--acc)}
-.tg[aria-pressed=true] i::after{left:17px;background:var(--acc-ink)}
-.page{display:none}.page.on{display:block}
-section{max-width:1000px;margin:0 auto;padding:60px 20px 6px}
-h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
-.hero{padding-top:90px}
-.hero h1{font-size:clamp(3rem,11vw,7rem);line-height:.92;letter-spacing:-.05em;margin:0 0 18px;font-weight:800}
-.hero .role{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--mute);max-width:38ch;margin:0 0 26px}
-.btn{border:1px solid var(--ink);background:transparent;border-radius:12px;padding:10px 18px;font-weight:600;text-decoration:none;display:inline-block}
-.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.card{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:18px}
-a.card{display:block;text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.stats b{display:block;font-size:2.2rem;line-height:1.1;letter-spacing:-.03em;color:var(--acc)}
-.stats span{color:var(--mute);font-size:.92rem}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.seg button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 15px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tl{display:grid;gap:14px}
-.job{border-left:3px solid var(--acc)}.job h3{margin:0}.job .m{color:var(--mute);font-size:.92rem;margin-bottom:8px}
-.job ul{margin:0;padding-left:20px}.job li{margin:3px 0}.job[hidden]{display:none}
-.sk{display:flex;flex-wrap:wrap;gap:8px}.sk span{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 11px;font-size:.92rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.letter{max-width:70ch}.letter p{margin:0 0 14px}.letter .more{display:none}.letter.open .more{display:block}
-footer{max-width:1000px;margin:0 auto;padding:50px 20px 40px;color:var(--mute);font-size:.9rem}
+:root{--bg:#f3f1ed;--panel:rgba(255,255,255,.82);--ink:#14202e;--mute:#566474;--line:rgba(20,32,46,.14);--acc:#b4152b;--acc-ink:#fff;--dot:20,32,46;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0c1520;--panel:rgba(18,30,44,.84);--ink:#eaf0f5;--mute:#9db0c0;--line:rgba(234,240,245,.16);--acc:#ff6b7d;--acc-ink:#1a0a0d;--dot:234,240,245;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.6;transition:.3s background}button,a{font:inherit;color:inherit}button,a[role="button"]{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--panel);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}nav b{margin-right:auto;font-weight:800;font-size:1.15rem}nav a{text-decoration:none;padding:6px 12px;border-radius:8px;color:var(--mute)}nav a:hover,nav a[aria-current=page]{color:var(--ink);background:var(--line)}
+.tg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px 4px 5px;font-size:.85rem}.tg i{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative}.tg i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:.2s}.tg[aria-pressed=true] i{background:var(--acc)}.tg[aria-pressed=true] i::after{left:17px;background:var(--acc-ink)}
+.page{display:none}.page.on{display:block}section{max-width:1000px;margin:0 auto;padding:60px 20px 6px}h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
+.hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(260px,.82fr);align-items:center;gap:clamp(24px,6vw,70px);padding-top:70px;padding-bottom:70px}.hero-copy{min-width:0}.hero h1{font-size:clamp(3.2rem,9vw,7rem);line-height:.92;letter-spacing:-.055em;margin:0 0 18px;font-weight:800}.hero .role{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--mute);max-width:38ch;margin:0 0 26px}
+.profile-frame{position:relative;justify-self:center;width:min(100%,390px);aspect-ratio:4/5;border-radius:28px;padding:10px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.18));border:1px solid var(--line);box-shadow:0 24px 70px rgba(20,32,46,.16)}.profile-frame::before{content:"";position:absolute;inset:-18px -18px auto auto;width:100px;height:100px;border-top:3px solid var(--acc);border-right:3px solid var(--acc);border-radius:0 28px 0 0;z-index:-1}.profile-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:20px;background:#dde3ea}.profile-badge{position:absolute;left:-22px;bottom:24px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(20,32,46,.12);font-weight:700;font-size:.9rem}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:12px;padding:10px 18px;font-weight:600;text-decoration:none;display:inline-block}.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.card{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:18px}a.card{display:block;text-decoration:none}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.stats b{display:block;font-size:2.2rem;line-height:1.1;letter-spacing:-.03em;color:var(--acc)}.stats span{color:var(--mute);font-size:.92rem}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.seg button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 15px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tl{display:grid;gap:14px}.job{border-left:3px solid var(--acc)}.job h3{margin:0}.job .m{color:var(--mute);font-size:.92rem;margin-bottom:8px}.job ul{margin:0;padding-left:20px}.job li{margin:3px 0}.job[hidden]{display:none}.sk{display:flex;flex-wrap:wrap;gap:8px}.sk span{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 11px;font-size:.92rem}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.letter{max-width:70ch}.letter p{margin:0 0 14px}.letter .more{display:none}.letter.open .more{display:block}footer{max-width:1000px;margin:0 auto;padding:50px 20px 40px;color:var(--mute);font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:left;padding-top:36px}.profile-frame{width:min(78vw,330px);order:-1;margin:0 auto 10px}.profile-badge{left:-8px}.hero h1{font-size:clamp(3.2rem,16vw,5.2rem)}nav{padding:8px 12px}.tg{padding-right:8px}}
 @media(prefers-reduced-motion:no-preference){.page.on{animation:pg .5s cubic-bezier(.2,.8,.2,1)}@keyframes pg{from{opacity:0;transform:translateY(18px)}}}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
 <nav>
   <b>RC</b>
   <a href="#about" data-p="about">About me</a><a href="#details" data-p="details">Details</a>
   <button class="tg" id="tN" aria-pressed="false"><i></i>Dark mode</button>
-  <button class="tg" id="tFx" aria-pressed="true"><i></i>Background</button>
-  <button class="tg" id="tM" style="padding:6px 14px">Style: Network</button>
-  <button class="tg" id="tSnd" aria-pressed="true"><i></i>Sounds</button>
 </nav>
-
 <main class="page on" id="p-about">
 <section class="hero">
-  <h1>Ranjith C</h1>
-  <p class="role">Administrative assistant with 9+ years in office administration, scheduling, records, reporting and financial support. Based in Dubai.</p>
-  <div class="row"><button class="btn pri" data-go="details">See experience and cover letter</button><a class="btn" href="mailto:ranjithcheeroli@outlook.com">Email me</a></div>
-</section>
-<section>
-  <div class="stats">
-    <div class="card"><b>9+</b><span>years of combined experience</span></div>
-    <div class="card"><b>$10M+</b><span>cash collections managed</span></div>
-    <div class="card"><b>500+</b><span>records kept at 100% accuracy</span></div>
-    <div class="card"><b>50+</b><span>calls routed every day</span></div>
-    <div class="card"><b>25+</b><span>team members supported with travel and expense reports</span></div>
-    <div class="card"><b>$3,000</b><span>saved yearly through better filing</span></div>
+  <div class="hero-copy">
+    <h1>Ranjith C</h1>
+    <p class="role">Administrative assistant with 9+ years in office administration, scheduling, records, reporting and financial support. Based in Dubai.</p>
+    <div class="row"><button class="btn pri" data-go="details">See experience and cover letter</button><a class="btn" href="mailto:ranjithcheeroli@outlook.com">Email me</a></div>
+  </div>
+  <div class="profile-frame">
+    <img src="https://avatars.githubusercontent.com/u/134782441?v=4" alt="Portrait of Ranjith C">
+    <div class="profile-badge">Dubai · Available</div>
   </div>
 </section>
-<section>
-  <h2>About me</h2>
-  <div class="card letter">
-    <p>I’m an administrative assistant with 9+ years of experience running front-desk and office operations, coordinating schedules and travel, maintaining records, and preparing reports for a U.S. Navy facility in Bahrain.</p>
-    <p>I’m known for accurate records, organized filing systems, clear documents and dependable follow-through. I also bring financial administration, accounting and tax support, and desktop IT support experience from earlier roles.</p>
-    <p>I type 70 WPM, speak English and Hindi fluently, and hold a Bachelor of Computer Applications.</p>
-    <div class="row"><span class="tg" style="padding:6px 14px">Al Rashidhiya, Dubai</span><span class="tg" style="padding:6px 14px">+971582450668</span><span class="tg" style="padding:6px 14px">ranjithcheeroli@outlook.com</span></div>
-  </div>
-  <div class="row" style="margin-top:20px"><button class="btn pri" data-go="details">Experience</button></div>
-</section>
+<section><div class="stats">
+  <div class="card"><b>9+</b><span>years of combined experience</span></div>
+  <div class="card"><b>$10M+</b><span>cash collections managed</span></div>
+  <div class="card"><b>500+</b><span>records kept at 100% accuracy</span></div>
+  <div class="card"><b>50+</b><span>calls routed every day</span></div>
+  <div class="card"><b>25+</b><span>team members supported</span></div>
+  <div class="card"><b>$3,000</b><span>saved yearly through better filing</span></div>
+</div></section>
+<section><h2>About me</h2><div class="card letter">
+  <p>I’m an administrative assistant with 9+ years of experience running front-desk and office operations, coordinating schedules and travel, maintaining records, and preparing reports for a U.S. Navy facility in Bahrain.</p>
+  <p>I’m known for accurate records, organized filing systems, clear documents and dependable follow-through. I bring financial administration, accounting and tax support, and desktop IT experience.</p>
+  <p>I type 70 WPM, speak English and Hindi fluently, and hold a Bachelor of Computer Applications.</p>
+  <div class="row"><span class="tg">Al Rashidhiya, Dubai</span><span class="tg">+971582450668</span><span class="tg">ranjithcheeroli@outlook.com</span></div>
+</div><div class="row" style="margin-top:20px"><button class="btn pri" data-go="details">Experience</button></div></section>
 </main>
-
 <main class="page" id="p-details">
-<section>
-  <h2>Experience</h2>
-  <div class="seg" role="group" aria-label="Filter experience"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="admin">Administration</button><button aria-pressed="false" data-f="fin">Finance</button><button aria-pressed="false" data-f="it">IT</button></div>
-  <div class="tl">
-    <article class="card job" data-t="admin fin"><h3>Administrative Supervisor</h3><div class="m">Sept 2018 – Jun 2026 · U.S. Navy Galley, Naval Support Activity (KBR), Bahrain</div><ul>
-      <li>Managed daily front-desk and administrative office operations, greeting military and civilian personnel and routing 50+ daily calls, emails and official correspondence.</li>
-      <li>Scheduled and coordinated command meetings, inspections, appointments and conference room bookings in Microsoft Outlook.</li>
-      <li>Maintained physical and digital filing systems that meet strict recordkeeping, privacy and audit standards.</li>
-      <li>Ordered and tracked supplies, working with approved vendors to keep inventory ready within budget.</li>
-      <li>Prepared and proofread official memos, SOPs, reports and correspondence in Word, Excel and PowerPoint.</li>
-      <li>Entered and updated 500+ personnel, inventory and operational records in Excel and internal databases with 100% accuracy.</li>
-      <li>Coordinated official travel itineraries and processed monthly expense and operational reports for 25+ team members and supervisors.</li>
-      <li>Supported HR and base security with new-hire onboarding: access badges, CAC/pass clearances, workstations and orientation materials.</li>
-      <li>Organized command briefings, staff training sessions and official events, overseeing room logistics.</li>
-      <li>Resolved office equipment and facility issues by submitting work orders and coordinating repairs with public works, building management and IT support.</li>
-      <li>Analyzed financial performance, including income-statement variances; prepared budgets and monthly and quarterly accounting activities; reviewed financial reports.</li>
-      <li>Kept financial records, including cash receipt books and monthly credit-card transaction recaps.</li>
-      <li>Managed $10M+ in cash collections, trained and mentored four administrative assistants, and improved filing practices to save $3,000 a year in labor costs.</li></ul></article>
-    <article class="card job" data-t="admin"><h3>Administrative Assistant</h3><div class="m">Feb 2016 – Aug 2018 · U.S. Navy Galley, Isa Air Base, Al Durat, Bahrain</div><ul>
-      <li>Prepared correspondence, memoranda, weekly reports and management documents.</li>
-      <li>Managed incoming messages and correspondence and distributed information accurately to the right people.</li>
-      <li>Maintained office supply inventories within budget practices.</li>
-      <li>Received visitors, scheduled appointments, and transcribed and distributed meeting minutes.</li></ul></article>
-    <article class="card job" data-t="fin"><h3>Assistant Accountant &amp; Tax Consultant Assistant (part-time)</h3><div class="m">Apr 2012 – Feb 2015 · Reshma Associates Tax Consulting, Tirur</div><ul>
-      <li>Managed transactions, budget forecasts and financial statements; reconciled accounts.</li>
-      <li>Calculated taxes and prepared tax returns.</li></ul></article>
-    <article class="card job" data-t="it"><h3>Desktop Support Engineer</h3><div class="m">2010 – 2011 · Associated Computers, Tirur, Kerala, India</div><ul>
-      <li>Maintained computers and networks on Windows, Linux and Ubuntu.</li>
-      <li>Installed hardware and software, set up network printers and antivirus, and helped office users.</li></ul></article>
-  </div>
-</section>
-<section>
-  <h2>Skills</h2>
-  <div class="seg" role="group" aria-label="Skill group"><button aria-pressed="true" data-s="s1">Office</button><button aria-pressed="false" data-s="s2">Documents</button><button aria-pressed="false" data-s="s3">Cash &amp; finance</button><button aria-pressed="false" data-s="s4">IT</button></div>
-  <div class="sk" id="sk"></div>
-</section>
-<section>
-  <h2>Certifications &amp; education</h2>
-  <div class="two">
-    <div class="card"><b>Certifications</b><br><span style="color:var(--mute)">Collections Information Repository (U.S. Treasury POS reporting tool) · Typing 70 WPM with high accuracy · Touch typing and data entry · Microsoft Office (Word, Excel, PowerPoint)</span></div>
-    <div class="card"><b>Education</b><br><span style="color:var(--mute)">Bachelor of Computer Applications, Calicut University, Kerala · Plus-Two and SSLC, Kerala</span></div>
-    <div class="card"><b>Languages</b><br><span style="color:var(--mute)">English (fluent) · Hindi (fluent) · Tamil (conversational)</span></div>
-  </div>
-</section>
-<section>
-  <h2>Cover letter</h2>
-  <div class="card letter" id="cl">
-    <p>Dear Hiring Manager,</p>
-    <p>I’m applying for an administrative assistant role. I bring 9+ years of experience in front-desk operations, scheduling, records management, reporting and financial administration.</p>
-    <p>At Naval Support Activity Bahrain (KBR), I ran the front desk, routed 50+ calls a day, scheduled command meetings and inspections in Outlook, and kept 500+ records at 100% accuracy in Excel and internal databases.</p>
-    <div class="more">
-      <p>I maintained filing systems that meet strict privacy and audit standards, ordered supplies within budget, prepared memos and SOPs, coordinated travel and expense reports for 25+ team members, and supported new-hire onboarding with HR and base security.</p>
-      <p>I also managed $10M+ in cash collections, trained four administrative assistants, and improved our filing practices to save $3,000 a year. I type 70 WPM, work confidently in Microsoft Office and Outlook, and speak English and Hindi fluently.</p>
-      <p>I’d welcome the chance to discuss how I can support your team. Thank you for your time and consideration.</p>
-      <p>Sincerely,<br><b>Ranjith C</b><br>Al Rashidhiya, Dubai · +971582450668 · ranjithcheeroli@outlook.com</p>
-    </div>
-    <div class="row"><button class="btn pri" id="tMore" aria-expanded="false">Show full letter</button><button class="btn" id="copy">Copy letter</button></div>
-  </div>
-</section>
-<section>
-  <h2>Contact</h2>
-  <div class="two">
-    <a class="card" href="mailto:ranjithcheeroli@outlook.com"><b>Email</b><br>ranjithcheeroli@outlook.com</a>
-    <a class="card" href="tel:+971582450668"><b>Phone</b><br>+971582450668</a>
-    <div class="card"><b>Location</b><br>Al Rashidhiya, Dubai · Nationality: Indian</div>
-  </div>
-  <div class="row" style="margin-top:22px"><button class="btn" data-go="about">Back to about me</button></div>
-</section>
+<section><h2>Experience</h2><div class="tl">
+  <article class="card job"><h3>Administrative Supervisor</h3><div class="m">Sept 2018 – Jun 2026 · U.S. Navy Galley, Naval Support Activity (KBR), Bahrain</div><ul>
+    <li>Managed daily front-desk operations, routing 50+ calls, emails and official messages.</li><li>Scheduled meetings, inspections and travel; maintained records with 100% accuracy.</li><li>Managed $10M+ in cash collections and mentored four administrative assistants.</li><li>Prepared reports, budgets, expense documentation and audit-ready records.</li></ul></article>
+  <article class="card job"><h3>Administrative Assistant</h3><div class="m">Feb 2016 – Aug 2018 · U.S. Navy Galley, Isa Air Base, Bahrain</div><ul><li>Prepared correspondence and weekly reports.</li><li>Managed schedules, visitors and meeting minutes.</li><li>Maintained office supplies and filing systems.</li></ul></article>
+  <article class="card job"><h3>Assistant Accountant & Tax Consultant Assistant</h3><div class="m">Apr 2012 – Feb 2015 · Reshma Associates Tax Consulting, Tirur</div><ul><li>Managed transactions, forecasts and financial statements.</li><li>Reconciled accounts and prepared tax returns.</li></ul></article>
+  <article class="card job"><h3>Desktop Support Engineer</h3><div class="m">2010 – 2011 · Associated Computers, Tirur, Kerala</div><ul><li>Maintained Windows, Linux and Ubuntu systems and networks.</li><li>Installed hardware and software and supported office users.</li></ul></article>
+</div></section>
+<section><h2>Skills</h2><div class="sk"><span>Front desk & reception</span><span>Outlook scheduling</span><span>Records & filing</span><span>Reports</span><span>Microsoft Word</span><span>Excel</span><span>PowerPoint</span><span>Cash handling</span><span>Reconciliation</span><span>Budgets</span><span>70 WPM typing</span><span>Desktop support</span></div></section>
+<section><h2>Certifications & education</h2><div class="two"><div class="card"><b>Certifications</b><br><span style="color:var(--mute)">Collections Information Repository · Typing 70 WPM · Microsoft Office</span></div><div class="card"><b>Education</b><br><span style="color:var(--mute)">Bachelor of Computer Applications, Calicut University</span></div><div class="card"><b>Languages</b><br><span style="color:var(--mute)">English · Hindi · Tamil</span></div></div></section>
+<section><h2>Cover letter</h2><div class="card letter" id="cl"><p>Dear Hiring Manager,</p><p>I’m applying for an administrative assistant role. I bring 9+ years of experience in front-desk operations, scheduling, records management, reporting and financial administration.</p><div class="more"><p>At Naval Support Activity Bahrain, I kept 500+ records accurate, supported 25+ team members and improved filing practices to save $3,000 annually.</p><p>I’d welcome the chance to discuss how I can support your team.</p><p>Sincerely,<br><b>Ranjith C</b></p></div><div class="row"><button class="btn pri" id="tMore" aria-expanded="false">Show full letter</button><button class="btn" id="copy">Copy letter</button></div></div></section>
+<section><h2>Contact</h2><div class="two"><a class="card" href="mailto:ranjithcheeroli@outlook.com"><b>Email</b><br>ranjithcheeroli@outlook.com</a><a class="card" href="tel:+971582450668"><b>Phone</b><br>+971582450668</a><div class="card"><b>Location</b><br>Al Rashidhiya, Dubai · India</div></div><div class="row" style="margin-top:22px"><button class="btn" data-go="about">Back to about me</button></div></section>
 </main>
 <footer>References available upon request. © Ranjith C</footer>
-
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function setTheme(t){root.dataset.theme=t;$('#tN').setAttribute('aria-pressed',t==='dark');st.set('rc3_t',t)}
-setTheme(st.get('rc3_t')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-$('#tN').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
-$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.job').forEach(j=>j.hidden=!(b.dataset.f==='all'||j.dataset.t.split(' ').includes(b.dataset.f)))});
-const S={s1:['Front desk &amp; reception','Call &amp; visitor handling','Outlook scheduling','Meeting &amp; room coordination','Travel coordination','New-hire onboarding','Work orders &amp; repairs','Event logistics','Supply ordering &amp; vendors'],
-s2:['Memos &amp; SOPs','Correspondence','Reports','Records &amp; filing','Data entry','Meeting minutes','Word','Excel','PowerPoint','Outlook','70 WPM typing'],
-s3:['Cash handling','Reconciliation','Budgets','Variance analysis','Financial reports','Expense reports','Tax returns'],
-s4:['Windows','Linux','Ubuntu','LAN setup','Printers','Antivirus','Email setup','Troubleshooting']};
-function skills(k){$('#sk').innerHTML=S[k].map(x=>'<span>'+x+'</span>').join('')}
-$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));skills(b.dataset.s)});skills('s1');
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function setTheme(t){root.dataset.theme=t;$('#tN').setAttribute('aria-pressed',t==='dark');st.set('rc_theme',t)}setTheme(st.get('rc_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));$('#tN').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 $('#tMore').onclick=e=>{const o=$('#cl').classList.toggle('open');e.target.textContent=o?'Show short version':'Show full letter';e.target.setAttribute('aria-expanded',o)};
-$('#copy').onclick=async e=>{const t=$('#cl').innerText.split('\n').filter(x=>!/^(Show|Copy)/.test(x)).join('\n');
-  try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(x){e.target.textContent='Select text to copy'}setTimeout(()=>e.target.textContent='Copy letter',1600)};
-/* sounds */
-let ac,snd=st.get('rc3_snd')!=='0';$('#tSnd').setAttribute('aria-pressed',snd);
-function A(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
-function tone(f,t0,d,type,g){const c=A();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.1,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)}
-function pageSound(up){if(snd)(up?[523,659,784]:[784,659,523]).forEach((f,i)=>tone(f,i*.09,.35,'triangle',.08))}
-$('#tSnd').onclick=()=>{snd=!snd;st.set('rc3_snd',snd?'1':'0');$('#tSnd').setAttribute('aria-pressed',snd);if(snd)tone(660,0,.2,'triangle',.08)};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(snd&&b&&b.id!=='tSnd')tone(880,0,.06,'sine',.03)});
-/* background */
-const cv=$('#bg'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,on=st.get('rc3_fx')!=='0',raf,mx=-999,my=-999,pts=[],orbs=[],rip=[],DOT='20,32,46',ACC='#b4152b',mode=st.get('rc3_m')||'net';
-const MODES={net:'Network',aurora:'Aurora',orbs:'Orbs'};if(!MODES[mode])mode='net';
-const col=a=>'rgba('+DOT+','+a+')';
-function sync(){const s=getComputedStyle(root);DOT=s.getPropertyValue('--dot').trim();ACC=s.getPropertyValue('--acc').trim()}
-function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
-function setup(){pts=Array.from({length:Math.min(110,Math.floor(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
-  orbs=Array.from({length:Math.min(34,Math.floor(W/30))},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*24,vy:.2+Math.random()*.5,ph:Math.random()*6,k:i%2}))}
-function net(){
-  pts.forEach(p=>{if(!still){p.x+=p.vx;p.y+=p.vy}const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130&&d>0){p.x+=dx/d*2.2;p.y+=dy/d*2.2}
-    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.fillStyle=col(.5);cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()});
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=col(.18*(1-d/120));cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-  pts.forEach(p=>{const d=Math.hypot(p.x-mx,p.y-my);if(d<170){cx.globalAlpha=.6*(1-d/170);cx.strokeStyle=ACC;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke();cx.globalAlpha=1}})}
-function aurora(t){const dark=root.dataset.theme==='dark',hues=[350,200,170,45];
-  for(let k=0;k<4;k++){const p=new Path2D();
-    for(let x=0;x<=W;x+=14){const y=H*(.28+k*.14)+Math.sin(x*.004+t*.0004*(k+1)+k)*60+Math.sin(x*.011-t*.0006)*26+(my>0?(my-H/2)*.07:0)-Math.exp(-((x-mx)**2)/40000)*55;if(x)p.lineTo(x,y);else p.moveTo(x,y)}
-    [[44,.07],[22,.12],[7,.35]].forEach(([w,a])=>{cx.lineWidth=w;cx.lineCap='round';cx.strokeStyle='hsla('+hues[k]+',80%,'+(dark?66:46)+'%,'+a+')';cx.stroke(p)})}}
-function orb(t){orbs.forEach(o=>{if(!still){o.y-=o.vy;o.x+=Math.sin(t*.001+o.ph)*.4}
-  const dx=o.x-mx,dy=o.y-my,d=Math.hypot(dx,dy);if(d<140&&d>0){o.x+=dx/d*2.5;o.y+=dy/d*2.5}
-  if(o.y<-o.r*2){o.y=H+o.r*2;o.x=Math.random()*W}
-  cx.fillStyle=o.k?ACC:col(1);for(let j=4;j>=1;j--){cx.globalAlpha=.05;cx.beginPath();cx.arc(o.x,o.y,o.r*j/2.2,0,7);cx.fill()}
-  cx.globalAlpha=.35;cx.lineWidth=1.5;cx.strokeStyle=o.k?ACC:col(1);cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.stroke();cx.globalAlpha=1})}
-const DRAW={net,aurora,orbs};
-function frame(t){sync();cx.clearRect(0,0,W,H);cx.globalAlpha=1;DRAW[mode](t||0);
-  rip=rip.filter(r=>r.a>0);rip.forEach(r=>{r.r+=5;r.a-=.02;cx.globalAlpha=Math.max(r.a,0);cx.strokeStyle=ACC;cx.lineWidth=2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,7);cx.stroke()});cx.globalAlpha=1;
-  if(on&&!still)raf=requestAnimationFrame(frame)}
-function run(){cancelAnimationFrame(raf);setup();if(on)frame(0);else cx.clearRect(0,0,W,H)}
-$('#tFx').onclick=e=>{on=!on;e.currentTarget.setAttribute('aria-pressed',on);st.set('rc3_fx',on?'1':'0');run()};
-$('#tFx').setAttribute('aria-pressed',on);
-$('#tM').textContent='Style: '+MODES[mode];
-$('#tM').onclick=()=>{const k=Object.keys(MODES);mode=k[(k.indexOf(mode)+1)%k.length];st.set('rc3_m',mode);on=true;$('#tFx').setAttribute('aria-pressed',true);$('#tM').textContent='Style: '+MODES[mode];run()};
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-document.addEventListener('pointerleave',()=>{mx=my=-999});
-addEventListener('pointerdown',e=>rip.push({x:e.clientX,y:e.clientY,r:4,a:.8}));
-addEventListener('resize',()=>{size();run()});
-/* pages */
-function route(){const pg=location.hash==='#details'?'details':'about';
-  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+pg));
-  $$('nav [data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===pg?'page':'false'));scrollTo(0,0)}
-$$('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
-addEventListener('hashchange',()=>{route();pageSound(location.hash==='#details');rip.push({x:W/2,y:H/3,r:4,a:.8})});
-route();size();run();
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#cl').innerText);e.target.textContent='Copied'}catch(x){e.target.textContent='Select text to copy'}setTimeout(()=>e.target.textContent='Copy letter',1600)};
+function route(){const pg=location.hash==='#!details'?'details':'about';$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+pg));$$('nav [data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===pg?'page':'false'));scrollTo(0,0)}$$('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go==='details'?'#!details':'#!about'});addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
